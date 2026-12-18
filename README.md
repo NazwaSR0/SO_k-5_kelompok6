@@ -13,7 +13,7 @@ Proyek ini menjalankan backend REST API sederhana (catatan/notes: Flask + gunico
 | Kode API (`app.py`) dan `requirements.txt`, sama persis untuk VM dan container |
 | `Dockerfile`, `docker-compose.yml` | Konfigurasi container. Batas API: memori 256 MiB, 0,5 CPU, 100 proses |
 | `setup-vm-manual.sh` (memasang PostgreSQL dan API di VM yang sudah ada), serta `Vagrantfile` dan `setup-vm.sh` (alternatif otomatis dengan Vagrant) |
-| Skrip uji dan pengukuran (lihat tabel di bawah). `scripts/windows/` berisi skrip PowerShell untuk sisi VM |
+| Skrip uji dan pengukuran. `scripts/windows/` berisi skrip PowerShell untuk sisi VM |
 | Tabel hasil (`tabel-hasil.md`) dan data mentah pengukuran (`*.csv`, `vm-info.txt`) |
 
 ## Lingkungan uji
