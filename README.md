@@ -7,7 +7,6 @@ Proyek ini menjalankan backend REST API sederhana (catatan/notes: Flask + gunico
 1. di dalam **VM** (VirtualBox, Ubuntu)
 2. di dalam **container Docker**, dengan batas sumber daya (cgroups) dan bukti isolasi (namespaces)
 
-## Isi folder
 
 | Isi |
 |---|
