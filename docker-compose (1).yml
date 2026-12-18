@@ -1,0 +1,37 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: db-container
+    environment:
+      POSTGRES_DB: notesdb
+      POSTGRES_USER: notes
+      POSTGRES_PASSWORD: notes123
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U notes -d notesdb"]
+      interval: 2s
+      timeout: 2s
+      retries: 20
+
+  api:
+    build: .
+    container_name: api-container
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_NAME: notesdb
+      DB_USER: notes
+      DB_PASSWORD: notes123
+    ports:
+      - "8080:8080"
+    # ---- batas sumber daya (diterjemahkan menjadi cgroups) ----
+    mem_limit: 256m
+    memswap_limit: 256m      # = mem_limit -> swap dimatikan, OOM kill jelas
+    cpus: 0.5
+    pids_limit: 100
+
+volumes:
+  dbdata:
